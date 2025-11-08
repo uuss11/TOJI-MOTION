@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Toji Motion | توجي موشن - تطبيق التصميم الرائد للصور والفيديوهات والمحتوى المرئي">
+    <title>Toji Motion | توجي موشن</title>
+    <link rel="icon" href="https://files.catbox.moe/cg6xkd.png" type="image/png">
+    <style>
+        :root {
+            --primary-dark: #4A1E7A;
+            --primary-medium: #6B2F9C;
+            --primary-light: #8E44AD;
+            --accent-color: #C39BD3;
+            --text-color: #FFFFFF;
+            --light-text: #E8DAEF;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --border-radius: 12px;
+            --glow: 0 0 15px rgba(142, 68, 173, 0.7);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2C0B4F 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .header {
+            background: rgba(74, 30, 122, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo {
+            height: 50px;
+            width: auto;
+            border-radius: 10px;
+        }
+        
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #E8DAEF, #C39BD3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(107, 47, 156, 0.8) 0%, rgba(74, 30, 122, 0.9) 100%);
+            color: var(--text-color);
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glow);
+            animation: glowPulse 4s infinite alternate;
+        }
+        
+        @keyframes glowPulse {
+            0% {
+                box-shadow: 0 0 15px rgba(142, 68, 173, 0.7);
+            }
+            100% {
+                box-shadow: 0 0 25px rgba(195, 155, 211, 0.9);
+            }
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            animation: shine 8s infinite linear;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: rotate(30deg) translateX(-100px);
+            }
+            100% {
+                transform: rotate(30deg) translateX(100px);
+            }
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+        
+        .creative-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(195, 155, 211, 0.2);
+            color: var(--accent-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .app-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 25px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .app-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #E8DAEF, #C39BD3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .app-developer {
+            color: var(--light-text);
+            margin-bottom: 1rem;
+        }
+        
+        .app-version {
+            background-color: rgba(195, 155, 211, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+        
+        .app-description {
+            text-align: center;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            line-height: 1.7;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-medium) 100%);
+            color: var(--text-color);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(142, 68, 173, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .download-btn:hover::before {
+            left: 100%;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(142, 68, 173, 0.7);
+        }
+        
+        .download-size {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        
+        .features-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            background: linear-gradient(to right, #E8DAEF, #C39BD3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+        
+        .feature-desc {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .creative-features {
+            background: rgba(195, 155, 211, 0.2);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .details-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #E8DAEF, #C39BD3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .detail-item {
+            margin-bottom: 1rem;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--light-text);
+        }
+        
+        .detail-value {
+            font-weight: 500;
+        }
+        
+        .whats-new {
+            margin-top: 1.5rem;
+        }
+        
+        .update-item {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+        
+        .update-item::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+        
+        .footer {
+            background: rgba(74, 30, 122, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-link {
+            text-decoration: none;
+            color: var(--light-text);
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background-color: rgba(195, 155, 211, 0.2);
+            color: var(--accent-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .rating-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stars {
+            color: #F1C40F;
+            font-size: 1.2rem;
+        }
+        
+        .rating-text {
+            font-weight: 600;
+        }
+        
+        .rating-count {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .touch-effect {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            animation: touchAnimation 0.6s forwards;
+        }
+        
+        @keyframes touchAnimation {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 0.7;
+            }
+            100% {
+                width: 100px;
+                height: 100px;
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .logo-container {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .app-card {
+                padding: 1.5rem;
+            }
+            
+            .features-grid,
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    
+    <header class="header">
+        <div class="logo-container">
+            <img src="https://files.catbox.moe/cg6xkd.png" alt="شعار Toji Motion" class="logo">
+            <span class="brand-name">Toji Motion | توجي موشن</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#features" class="nav-link">المميزات</a>
+            <a href="#creative" class="nav-link">الإبداع</a>
+            <a href="#details" class="nav-link">تفاصيل التطبيق</a>
+            <a href="#download" class="nav-link">التنزيل</a>
+        </nav>
+    </header>
+    
+    <main class="main-container">
+        <section class="hero">
+            <h1 class="hero-title">Toji Motion | توجي موشن</h1>
+            <p class="hero-subtitle">تطبيق التصميم الرائد للصور والفيديوهات والمحتوى المرئي - كل أدوات الإبداع في مكان واحد</p>
+            <div class="creative-badge">
+                <span>✨</span>
+                <span>منصة إبداعية متكاملة</span>
+            </div>
+        </section>
+        
+        <section class="app-card">
+            <img src="https://files.catbox.moe/mkkzvx.jpg" alt="أيقونة تطبيق Toji Motion" class="app-icon">
+            <h2 class="app-title">Toji Motion | توجي موشن<span class="verified-badge">✓ موثوق</span></h2>
+            <p class="app-developer">مطور بواسطة: Toji Creative Studios</p>
+            <span class="app-version">الإصدار 5.0.161.106021 محدث في 8 نوفمبر 2025</span>
+            
+            <div class="rating-container">
+                <div class="stars">★★★★★</div>
+                <span class="rating-text">4.8</span>
+                <span class="rating-count">(24,753 تقييم)</span>
+            </div>
+            
+            <p class="app-description">
+                Toji Motion هو تطبيق التصميم الشامل الذي يوفر لك كل ما تحتاجه لإنشاء محتوى مرئي مذهل.
+                من تحرير الصور والفيديوهات إلى إضافة المؤثرات والقوالب الجاهزة، 
+                كل ذلك في تطبيق واحد سهل الاستخدام مع واجهة عربية كاملة.
+            </p>
+            
+            <a href="https://pixeldrain.com/api/file/SqD1LJPA" class="download-btn" download>
+                <span>تنزيل التطبيق</span>
+                <span>↓</span>
+            </a>
+            
+            <p class="download-size">حجم التطبيق: 114.69 MB</p>
+            
+            <div id="features">
+                <h3 class="features-title">المميزات الرئيسية</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h4 class="feature-title">تصميم الصور</h4>
+                        <p class="feature-desc">أدوات متقدمة لتحرير الصور وتصميم الجرافيك</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎬</div>
+                        <h4 class="feature-title">تحرير الفيديو</h4>
+                        <p class="feature-desc">محرر فيديو متكامل مع مؤثرات احترافية</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h4 class="feature-title">مؤثرات بصرية</h4>
+                        <p class="feature-desc">مكتبة ضخمة من المؤثرات والمرشحات</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📐</div>
+                        <h4 class="feature-title">قوالب جاهزة</h4>
+                        <p class="feature-desc">مئات القوالب المصممة مسبقاً لجميع المناسبات</p>
+                    </div>
+                    <div class="feature-card creative-features">
+                        <div class="feature-icon">🔤</div>
+                        <h4 class="feature-title">مجموعة خطوط</h4>
+                        <p class="feature-desc">مكتبة شاملة من الخطوط العربية والعالمية</p>
+                    </div>
+                    <div class="feature-card creative-features">
+                        <div class="feature-icon">🎵</div>
+                        <h4 class="feature-title">موسيقى وخلفيات</h4>
+                        <p class="feature-desc">مكتبة صوتية وموسيقية للفيديوهات</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="creative" class="details-section">
+            <h3 class="section-title">ميزات الإبداع والتصميم</h3>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-label">نوع الملفات المدعومة</div>
+                    <div class="detail-value">الصور: JPG, PNG, GIF | الفيديو: MP4, MOV, AVI</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">دقة التصدير</div>
+                    <div class="detail-value">حتى 4K UHD للفيديوهات والصور</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">المؤثرات المتاحة</div>
+                    <div class="detail-value">أكثر من 500 مؤثر مرئي وصوتي</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">القوالب الجاهزة</div>
+                    <div class="detail-value">1000+ قالب لوسائل التواصل الاجتماعي</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">مجموعة الخطوط</div>
+                    <div class="detail-value">200+ خط عربي وإنجليزي مدمج</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">التحديثات</div>
+                    <div class="detail-value">تحديثات أسبوعية بمحتوى جديد</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="details" class="details-section">
+            <h3 class="section-title">تفاصيل التطبيق</h3>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-label">التصنيف</div>
+                    <div class="detail-value">تصميم وإبداع</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">حجم التطبيق</div>
+                    <div class="detail-value">114.69 MB</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">عدد التنزيلات</div>
+                    <div class="detail-value">+15 مليون</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">الإصدار الحالي</div>
+                    <div class="detail-value">5.0.161.106021</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">تاريخ التحديث</div>
+                    <div class="detail-value">8 نوفمبر 2025</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">متطلبات النظام</div>
+                    <div class="detail-value">أندرويد 10.0 أو أحدث</div>
+                </div>
+            </div>
+            
+            <div class="whats-new">
+                <h3 class="section-title">ما الجديد في هذا الإصدار</h3>
+                <div class="update-item">إضافة 50 مؤثراً جديداً للفيديوهات</div>
+                <div class="update-item">مكتبة خطوط موسعة مع 30 خطاً عربياً جديداً</div>
+                <div class="update-item">وظيفة التصدير المباشر إلى منصات التواصل الاجتماعي</div>
+                <div class="update-item">تحسينات في أداء تحرير الفيديو عالي الدقة</div>
+                <div class="update-item">واجهة مستخدم محسنة مع وضع مظلم محسن</div>
+            </div>
+        </section>
+        
+        <section id="download" class="details-section" style="text-align: center;">
+            <h3 class="section-title">تنزيل تطبيق Toji Motion</h3>
+            <p style="margin-bottom: 2rem;">اضغط على الزر أدناه لتنزيل التطبيق الرسمي لـ Toji Motion</p>
+            <a href="https://pixeldrain.com/api/file/SqD1LJPA" class="download-btn" download>
+                <span>تنزيل الآن</span>
+                <span>↓</span>
+            </a>
+            <p style="color: var(--light-text); margin-top: 1rem;">الإصدار 5.0.161.106021</p>
+            <p style="color: var(--light-text); margin-top: 0.5rem; font-size: 0.9rem;">APK موقّع رسمياً من Toji Creative Studios</p>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#" class="footer-link">سياسة الخصوصية</a>
+            <a href="#" class="footer-link">شروط الاستخدام</a>
+            <a href="#" class="footer-link">اتصل بنا</a>
+            <a href="#" class="footer-link">الأسئلة الشائعة</a>
+        </div>
+        <p class="copyright">© 2024 Toji Motion. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // تأثير الجسيمات (الشرارات)
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let particles = [];
+        let touchActive = false;
+        let touchTimer = null;
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = -(Math.random() * 2 + 1);
+                this.speedX = Math.random() * 1 - 0.5;
+                this.alpha = Math.random() * 0.5 + 0.5;
+                this.color = `rgba(255, 255, 255, ${this.alpha})`;
+            }
+            
+            update() {
+                this.y += this.speedY * (touchActive ? 3 : 1);
+                this.x += this.speedX;
+                
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            requestAnimationFrame(animateParticles);
+        }
+        
+        initParticles();
+        animateParticles();
+        
+        // تأثير اللمس
+        document.addEventListener('touchstart', function(e) {
+            touchActive = true;
+            
+            // إعادة تعيين المؤقت إذا كان هناك لمسة سابقة
+            if (touchTimer) {
+                clearTimeout(touchTimer);
+            }
+            
+            // إنشاء تأثير بصري عند اللمس
+            const touch = e.touches[0];
+            createTouchEffect(touch.clientX, touch.clientY);
+            
+            // تعيين مؤقت لإعادة السرعة الطبيعية بعد 2 ثانية
+            touchTimer = setTimeout(() => {
+                touchActive = false;
+            }, 2000);
+        });
+        
+        document.addEventListener('mousedown', function(e) {
+            touchActive = true;
+            
+            if (touchTimer) {
+                clearTimeout(touchTimer);
+            }
+            
+            createTouchEffect(e.clientX, e.clientY);
+            
+            touchTimer = setTimeout(() => {
+                touchActive = false;
+            }, 2000);
+        });
+        
+        function createTouchEffect(x, y) {
+            const effect = document.createElement('div');
+            effect.className = 'touch-effect';
+            effect.style.background = 'radial-gradient(circle, rgba(195,155,211,0.7) 0%, rgba(142,68,173,0) 70%)';
+            effect.style.left = `${x}px`;
+            effect.style.top = `${y}px`;
+            document.body.appendChild(effect);
+            
+            setTimeout(() => {
+                effect.remove();
+            }, 600);
+        }
+        
+        // تعديل حجم Canvas عند تغيير حجم النافذة
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+    </script>
+</body>
+</html>
